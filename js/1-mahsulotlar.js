@@ -6,8 +6,8 @@
      2) Pastdagi MAHSULOTLAR ro‘yxatidan bitta { ... } blokni nusxalang.
      3) Ichidagi yozuvlarni almashtiring. Tamom, sayt o‘zi chiqaradi.
 
-   Tarjima:  nomi: { uz: "Yashil bog‘", ru: "Зелёный сад", en: "Green Garden" }
-   Bitta til yetarli bo‘lsa, oddiy yozsa ham bo‘ladi:  nomi: "Yashil bog‘"
+   Tarjima:  nomi: { uz: "Yashil bahor", ru: "Зелёная весна", en: "Green Spring" }
+   Bitta til yetarli bo‘lsa, oddiy yozsa ham bo‘ladi:  nomi: "Yashil bahor"
    ===================================================================== */
 
 /* --- Do‘kon haqida (logodan olingan) --- */
@@ -29,32 +29,21 @@ const DOKON = {
 /* --- To‘plamlar (katalogdagi bo‘limlar) ---
    detallar — mahsulot ochilganda "yaqindan ko‘rish" tugmalari
    x, y     — rasmning qaysi joyi (foizda: 0 = chap/tepa, 100 = o‘ng/past)
-   zoom     — necha barobar kattalashsin                                  */
+   zoom     — necha barobar kattalashsin
+   Yangi to‘plam: shu yerga yangi blok qo‘shing, ko‘ylakda toplam: "uning-nomi"  */
 const TOPLAMLAR = {
-  parij: {
-    nomi: { uz: "Parij", ru: "Париж", en: "Paris" },
+  gulzor: {
+    nomi: { uz: "Gulzor", ru: "Цветущий сад", en: "Flower Garden" },
     tavsif: {
-      uz: "Uzun shleyfli, keng yengli kechki ko‘ylaklar.",
-      ru: "Вечерние платья с длинным шлейфом и широкими рукавами.",
-      en: "Evening gowns with long trains and wide sleeves.",
+      uz: "Keng yengli, belbog‘li uzun ikat ko‘ylaklar.",
+      ru: "Длинные платья из иката с широкими рукавами и поясом.",
+      en: "Long ikat dresses with wide sleeves and a tie belt.",
     },
     detallar: [
-      { nomi: { uz: "Yeng",   ru: "Рукав", en: "Sleeve" }, x: 73, y: 55, zoom: 2.6 },
-      { nomi: { uz: "Bel",    ru: "Талия", en: "Waist" },  x: 63, y: 47, zoom: 3.0 },
-      { nomi: { uz: "Shleyf", ru: "Шлейф", en: "Train" },  x: 42, y: 85, zoom: 2.0 },
-    ],
-  },
-  yulduz: {
-    nomi: { uz: "Yulduzli kecha", ru: "Звёздная ночь", en: "Starry Night" },
-    tavsif: {
-      uz: "Belbog‘li, kalta yengli midi ko‘ylaklar.",
-      ru: "Платья миди с поясом и короткими рукавами.",
-      en: "Belted midi dresses with short sleeves.",
-    },
-    detallar: [
-      { nomi: { uz: "Yoqa",    ru: "Вырез", en: "Neckline" }, x: 53, y: 22, zoom: 2.8 },
-      { nomi: { uz: "Belbog‘", ru: "Пояс",  en: "Belt" },     x: 52, y: 35, zoom: 2.8 },
-      { nomi: { uz: "Etak",    ru: "Юбка",  en: "Skirt" },    x: 52, y: 66, zoom: 2.0 },
+      { nomi: { uz: "Yoqa",    ru: "Вырез", en: "Neckline" }, x: 51, y: 38, zoom: 3.0 },
+      { nomi: { uz: "Belbog‘", ru: "Пояс",  en: "Belt" },     x: 51, y: 45, zoom: 2.8 },
+      { nomi: { uz: "Yeng",    ru: "Рукав", en: "Sleeve" },   x: 40, y: 54, zoom: 2.6 },
+      { nomi: { uz: "Etak",    ru: "Юбка",  en: "Skirt" },    x: 51, y: 80, zoom: 2.0 },
     ],
   },
 };
@@ -70,93 +59,78 @@ const TOPLAMLAR = {
                 "iplar"  "olmos"  "parda"  "zina"  "yulduz"  "gavhar"       */
 const MAHSULOTLAR = [
   {
-    id: "parij-osmoni",
-    toplam: "parij",
-    nomi: { uz: "Parij osmoni", ru: "Небо Парижа", en: "Paris Sky" },
-    rasm: "rasmlar/parij-kok.jpg",
+    id: "yashil-bahor",
+    toplam: "gulzor",
+    nomi: { uz: "Yashil bahor", ru: "Зелёная весна", en: "Green Spring" },
+    rasm: "rasmlar/gulzor-yashil.jpg",
     tavsif: {
-      uz: "To‘q ko‘k fonda oltinrang ikat naqshi. Keng yenglar va yerga yoyilgan uzun shleyf.",
-      ru: "Золотистый узор икат на тёмно-синем фоне. Широкие рукава и длинный шлейф до пола.",
-      en: "Golden ikat pattern on deep blue. Wide sleeves and a long floor-sweeping train.",
+      uz: "To‘q yashil fonda limon rangli ikat naqshi. Keng osilib turuvchi yenglar va belda bog‘lanadigan belbog‘.",
+      ru: "Лимонный узор икат на тёмно-зелёном фоне. Широкие ниспадающие рукава и завязывающийся пояс.",
+      en: "Lime ikat pattern on deep green. Wide flowing sleeves and a tie belt at the waist.",
     },
     narx: 0,
     olchamlar: [],
-    rang: { nomi: { uz: "Ko‘k", ru: "Синий", en: "Blue" }, tus1: "#2f55a4", tus2: "#e3cf9f" },
+    rang: { nomi: { uz: "Yashil", ru: "Зелёный", en: "Green" }, tus1: "#3d5a22", tus2: "#c5d84a" },
     animatsiya: "iplar",
   },
   {
-    id: "feruza-shamol",
-    toplam: "parij",
-    nomi: { uz: "Feruza shamol", ru: "Бирюзовый ветер", en: "Turquoise Breeze" },
-    rasm: "rasmlar/parij-feruza.jpg",
+    id: "moviy-bog",
+    toplam: "gulzor",
+    nomi: { uz: "Moviy bog‘", ru: "Синий сад", en: "Blue Garden" },
+    rasm: "rasmlar/gulzor-kok.jpg",
     tavsif: {
-      uz: "Feruza rangda yorug‘ ikat naqshi. Tor bel, keng yeng va to‘lqinsimon shleyf.",
-      ru: "Светлый узор икат на бирюзовом. Узкая талия, широкие рукава и волнистый шлейф.",
-      en: "Light ikat pattern on turquoise. Narrow waist, wide sleeves and a flowing train.",
+      uz: "Yorqin ko‘k fonda havorang ikat naqshi. V shaklidagi yoqa, keng yeng va yerga tushgan etak.",
+      ru: "Голубой узор икат на ярко-синем фоне. V-образный вырез, широкие рукава и юбка в пол.",
+      en: "Sky-blue ikat pattern on bright blue. V-neckline, wide sleeves and a floor-length skirt.",
     },
     narx: 0,
     olchamlar: [],
-    rang: { nomi: { uz: "Feruza", ru: "Бирюзовый", en: "Turquoise" }, tus1: "#0b98b4", tus2: "#a9ecd8" },
+    rang: { nomi: { uz: "Ko‘k", ru: "Синий", en: "Blue" }, tus1: "#1f4fb0", tus2: "#86b6f2" },
     animatsiya: "gavhar",
   },
   {
-    id: "anor-guli",
-    toplam: "parij",
-    nomi: { uz: "Anor guli", ru: "Цветок граната", en: "Pomegranate Blossom" },
-    rasm: "rasmlar/parij-anor.jpg",
+    id: "oltin-kuz",
+    toplam: "gulzor",
+    nomi: { uz: "Oltin kuz", ru: "Золотая осень", en: "Golden Autumn" },
+    rasm: "rasmlar/gulzor-jigarrang.jpg",
     tavsif: {
-      uz: "Anor rangida shaftoli tusli ikat naqshi. Keng yengli, uzun shleyfli kechki ko‘ylak.",
-      ru: "Персиковый узор икат на гранатовом фоне. Вечернее платье с широкими рукавами и длинным шлейфом.",
-      en: "Peach ikat pattern on pomegranate red. Evening gown with wide sleeves and a long train.",
+      uz: "Jigarrang fonda oltin-to‘q sariq ikat naqshi. Keng yenglar, belbog‘ va uzun etak.",
+      ru: "Золотисто-оранжевый узор икат на коричневом фоне. Широкие рукава, пояс и длинная юбка.",
+      en: "Golden amber ikat pattern on brown. Wide sleeves, a tie belt and a long skirt.",
     },
     narx: 0,
     olchamlar: [],
-    rang: { nomi: { uz: "Anor", ru: "Гранатовый", en: "Pomegranate" }, tus1: "#962a4d", tus2: "#f0bd93" },
+    rang: { nomi: { uz: "Jigarrang", ru: "Коричневый", en: "Brown" }, tus1: "#3a2a1c", tus2: "#e0a060" },
     animatsiya: "parda",
   },
   {
-    id: "tungi-osmon",
-    toplam: "yulduz",
-    nomi: { uz: "Tungi osmon", ru: "Ночное небо", en: "Night Sky" },
-    rasm: "rasmlar/yulduz-kok.jpg",
+    id: "pushti-pion",
+    toplam: "gulzor",
+    nomi: { uz: "Pushti pion", ru: "Розовый пион", en: "Pink Peony" },
+    rasm: "rasmlar/gulzor-pushti.jpg",
     tavsif: {
-      uz: "Ko‘k fonda qum rangli ikat naqshi. V shaklidagi yoqa va belda bog‘lanadigan belbog‘.",
-      ru: "Песочный узор икат на синем фоне. V-образный вырез и завязывающийся пояс.",
-      en: "Sand-coloured ikat pattern on blue. V-neckline and a tie belt at the waist.",
+      uz: "Pushti fonda qizil ikat naqshi. Keng osilib turuvchi yenglar va belda bog‘lanadigan belbog‘.",
+      ru: "Красный узор икат на розовом фоне. Широкие ниспадающие рукава и завязывающийся пояс.",
+      en: "Red ikat pattern on pink. Wide flowing sleeves and a tie belt at the waist.",
     },
     narx: 0,
     olchamlar: [],
-    rang: { nomi: { uz: "Tungi ko‘k", ru: "Тёмно-синий", en: "Midnight blue" }, tus1: "#31518c", tus2: "#dcc6a4" },
-    animatsiya: "yulduz",
-  },
-  {
-    id: "yashil-bog",
-    toplam: "yulduz",
-    nomi: { uz: "Yashil bog‘", ru: "Зелёный сад", en: "Green Garden" },
-    rasm: "rasmlar/yulduz-yashil.jpg",
-    tavsif: {
-      uz: "Yashil fonda och oltin ikat naqshi. Qaytarma yeng va keng etak.",
-      ru: "Светло-золотой узор икат на зелёном фоне. Рукава с отворотом и широкая юбка.",
-      en: "Pale gold ikat pattern on green. Cuffed sleeves and a full skirt.",
-    },
-    narx: 0,
-    olchamlar: [],
-    rang: { nomi: { uz: "Yashil", ru: "Зелёный", en: "Green" }, tus1: "#4f7d5c", tus2: "#d8c690" },
+    rang: { nomi: { uz: "Pushti", ru: "Розовый", en: "Pink" }, tus1: "#d8327a", tus2: "#f59ad6" },
     animatsiya: "olmos",
   },
   {
-    id: "moviy-tolqin",
-    toplam: "yulduz",
-    nomi: { uz: "Moviy to‘lqin", ru: "Лазурная волна", en: "Azure Wave" },
-    rasm: "rasmlar/yulduz-moviy.jpg",
+    id: "binafsha-tun",
+    toplam: "gulzor",
+    nomi: { uz: "Binafsha tun", ru: "Фиолетовая ночь", en: "Violet Night" },
+    rasm: "rasmlar/gulzor-binafsha.jpg",
     tavsif: {
-      uz: "Moviy fonda yalpiz rangli ikat naqshi. V shaklidagi yoqa va bantli belbog‘.",
-      ru: "Мятный узор икат на лазурном фоне. V-образный вырез и пояс с бантом.",
-      en: "Mint ikat pattern on azure. V-neckline and a belt tied in a bow.",
+      uz: "To‘q binafsha fonda pushti-binafsha ikat naqshi. V shaklidagi yoqa, keng yeng va uzun etak.",
+      ru: "Розово-сиреневый узор икат на тёмно-фиолетовом фоне. V-образный вырез, широкие рукава и длинная юбка.",
+      en: "Orchid ikat pattern on deep violet. V-neckline, wide sleeves and a long skirt.",
     },
     narx: 0,
     olchamlar: [],
-    rang: { nomi: { uz: "Moviy", ru: "Лазурный", en: "Azure" }, tus1: "#0f7fa8", tus2: "#8fdcc4" },
-    animatsiya: "zina",
+    rang: { nomi: { uz: "Binafsha", ru: "Фиолетовый", en: "Violet" }, tus1: "#4a1f55", tus2: "#d070d0" },
+    animatsiya: "yulduz",
   },
 ];
