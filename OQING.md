@@ -7,7 +7,7 @@ Ochish: `index.html` ustiga ikki marta bosing. Hech narsa o‘rnatish kerak emas
 | Fayl | Vazifasi |
 |---|---|
 | `js/0-tillar.js` | Tugma va sarlavhalar tarjimasi (uz, ru, en) |
-| `js/1-mahsulotlar.js` | Ko‘ylaklar, narxlar, telefon, Instagram. **Eng ko‘p shu o‘zgaradi** |
+| `js/1-mahsulotlar.js` | Ko‘ylaklar, narxlar, telefon, Telegram. **Eng ko‘p shu o‘zgaradi** |
 | `js/2-animatsiyalar.js` | 6 ta ochilish effekti |
 | `js/3-zarralar.js` | Oltin chang va uchqunlar |
 | `js/4-katalog.js` | Bosh sahifa va kartochkalar |

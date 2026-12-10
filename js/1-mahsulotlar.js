@@ -14,7 +14,7 @@
 const DOKON = {
   nomi:      "Ikat by Malika Shakirova",
   telefon:   "+998 97 750 50 00",
-  instagram: "ikat_by_Malika_Shakirova",
+  telegram:  "Ikatbymalikashakirova",   // t.me/ dan keyingi nom
 
   // ANIMATSIYA KUCHI:
   // "sodda"  — sokin, nafis (hozirgi)

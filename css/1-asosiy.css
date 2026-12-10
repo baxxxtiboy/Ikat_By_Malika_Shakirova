@@ -173,7 +173,7 @@ img, canvas { display: block; max-width: 100%; }
 }
 .past-quti p { color: var(--matn-xira); }
 .past-tel { font: 500 clamp(1.3rem, 4.6vw, 2.2rem) var(--sarlavha); color: var(--oltin-och); white-space: nowrap; }
-.past-quti a[data-instagram] { overflow-wrap: anywhere; }
+.past-quti a[data-telegram] { overflow-wrap: anywhere; }
 .past-quti a:hover { text-decoration: underline; text-underline-offset: 6px; }
 
 /* ---------- TELEFON ---------- */

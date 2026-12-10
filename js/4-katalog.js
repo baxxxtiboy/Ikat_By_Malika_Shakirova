@@ -144,14 +144,14 @@ function qiyshaytir(element) {
   });
 }
 
-/* ---------- 3) Telefon va Instagram havolalari ---------- */
+/* ---------- 3) Telefon va Telegram havolalari ---------- */
 function aloqaniYoz() {
   document.querySelectorAll("[data-telefon]").forEach((a) => {
     a.href = "tel:" + DOKON.telefon.replace(/[^+\d]/g, "");
     a.textContent = DOKON.telefon;
   });
-  document.querySelectorAll("[data-instagram]").forEach((a) => {
-    a.href = "https://www.instagram.com/" + DOKON.instagram.toLowerCase() + "/";
-    if (a.dataset.instagram === "nom") a.textContent = "@" + DOKON.instagram;
+  document.querySelectorAll("[data-telegram]").forEach((a) => {
+    a.href = "https://t.me/" + DOKON.telegram;
+    if (a.dataset.telegram === "nom") a.textContent = "t.me/" + DOKON.telegram;
   });
 }
