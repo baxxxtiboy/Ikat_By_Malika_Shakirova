@@ -6,7 +6,7 @@
      2) Pastdagi MAHSULOTLAR ro‘yxatidan bitta { ... } blokni nusxalang.
      3) id, toplam, rang va rasm ni almashtiring. Tamom, sayt o‘zi chiqaradi.
 
-   Tarjima:  nomi: { uz: "Monro midi ko‘ylak", ru: "Миди-платье «Монро»", en: "Monroe Midi Dress" }
+   Tarjima:  nomi: { uz: "Monro", ru: "Монро", en: "Monroe" }
    Bitta til yetarli bo‘lsa, oddiy yozsa ham bo‘ladi:  nomi: "Monro"
    ===================================================================== */
 
@@ -77,23 +77,23 @@ const TOPLAMLAR = {
     ],
   },
   kostyum: {
-    nomi:       { uz: "Kostyumlar",    ru: "Костюмы",          en: "Two-piece Sets" },
-    koylakNomi: { uz: "Ikat kostyum",  ru: "Костюм из иката",  en: "Ikat Two-piece" },
+    nomi:       { uz: "Kimono shim-kostyum",  ru: "Брючный костюм кимоно",  en: "Kimono Trouser Suit" },
+    koylakNomi: { uz: "Kimono shim-kostyum",  ru: "Брючный костюм кимоно",  en: "Kimono Trouser Suit" },
     tavsif: {
-      uz: "Keng yengli kamzul, popukli belbog‘ va pastga kengayuvchi uzun yubka.",
-      ru: "Жакет-кимоно с широкими рукавами, пояс с кистями и длинная юбка-годе.",
-      en: "A kimono-style top with wide sleeves, a tasselled belt and a long flared skirt.",
+      uz: "Keng yengli kimono kamzul, popukli belbog‘ va pastga kengayuvchi shim.",
+      ru: "Жакет-кимоно с широкими рукавами, пояс с кистями и расклешённые брюки.",
+      en: "A kimono jacket with wide sleeves, a tasselled belt and flared trousers.",
     },
     detallar: [
       { nomi: { uz: "Yoqa",    ru: "Вырез", en: "Neckline" }, x: 53, y: 41, zoom: 3.0 },
       { nomi: { uz: "Belbog‘", ru: "Пояс",  en: "Belt" },     x: 54, y: 51, zoom: 2.6 },
       { nomi: { uz: "Yeng",    ru: "Рукав", en: "Sleeve" },   x: 40, y: 58, zoom: 2.6 },
-      { nomi: { uz: "Yubka",   ru: "Юбка",  en: "Skirt" },    x: 56, y: 82, zoom: 2.0 },
+      { nomi: { uz: "Shim",    ru: "Брюки", en: "Trousers" }, x: 56, y: 82, zoom: 2.0 },
     ],
   },
   monro: {
     nomi:       { uz: "Monro",               ru: "Монро",                en: "Monroe" },
-    koylakNomi: { uz: "Monro midi ko‘ylak",  ru: "Миди-платье «Монро»",  en: "Monroe Midi Dress" },
+    koylakNomi: { uz: "Monro",  ru: "Монро",  en: "Monroe" },
     tavsif: {
       uz: "Belbog‘li midi ko‘ylak: V shaklidagi yoqa, keng qo‘ng‘iroqsimon yeng va keng etak.",
       ru: "Платье миди с поясом: V-образный вырез, широкие рукава-колокола и пышная юбка.",
