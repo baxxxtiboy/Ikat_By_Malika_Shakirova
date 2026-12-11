@@ -36,7 +36,7 @@ function boshRasmniQur() {
   // Ko‘ylak nomi va rang tugmalari (til almashganda ham chaqiriladi)
   function yozuvlar() {
     const m = royxat[hozirgi];
-    nomi.textContent = tarjima(m.nomi);
+    nomi.textContent = tarjima(m.rang.nomi);       // rang tugmalari yonida rang nomi
     ramka.setAttribute("aria-label", yozuv("ochish") + ": " + tarjima(m.nomi));
     ranglar.innerHTML = royxat.map((x) => rangTugma(x, x === m)).join("");
   }
@@ -46,7 +46,7 @@ function boshRasmniQur() {
     const eski = eskiManzil || royxat[hozirgi].rasm;
     const m = royxat[i];
     hozirgi = i;
-    nomi.textContent = tarjima(m.nomi);
+    nomi.textContent = tarjima(m.rang.nomi);
     ramka.setAttribute("aria-label", yozuv("ochish") + ": " + tarjima(m.nomi));
     ranglar.querySelectorAll(".rang").forEach((b) => b.setAttribute("aria-pressed", b.dataset.rang === m.id));
     const effektlar = ["iplar", "gavhar", "olmos"];      // har rang o‘z effekti bilan

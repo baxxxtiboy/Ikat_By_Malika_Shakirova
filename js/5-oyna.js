@@ -65,7 +65,7 @@ function malumotniYoz(m) {
   // Oyna orqasidagi yorug‘lik ko‘ylak rangiga moslashadi
   oyna.style.setProperty("--tus", m.rang.tus1);
   zarra.ranglar = [...ZARRA_RANGLARI, m.rang.tus1, m.rang.tus2, m.rang.tus2];   // uchqunlar ham
-  document.title = tarjima(m.nomi) + " | " + DOKON.nomi;
+  document.title = tarjima(m.nomi) + ", " + tarjima(m.rang.nomi) + " | " + DOKON.nomi;
 }
 
 /* ---------- Detalga yaqinlashish ---------- */

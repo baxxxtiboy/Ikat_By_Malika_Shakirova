@@ -23,6 +23,7 @@ Ochish: `index.html` ustiga ikki marta bosing. Hech narsa o‘rnatish kerak emas
 - **Animatsiya kuchi:** `1-mahsulotlar.js` da `animatsiya: "sodda"` yoki `"kuchli"`
 - **Tarjima:** ko‘ylak matnlari `1-mahsulotlar.js` da, tugmalar `0-tillar.js` da
 - **Tilga havola:** manzil oxiriga `?til=ru` yoki `?til=en` qo‘shing
+- **Rang nomlari:** `1-mahsulotlar.js` boshidagi `RANGLAR` (bir marta yoziladi, hamma kiyimda o‘zgaradi)
 - **Narx yozish:** `1-mahsulotlar.js` da `narx: 0` o‘rniga `narx: 1500000`
 - **O‘lcham yozish:** `olchamlar: ["S", "M", "L"]`
 - **Effektni almashtirish (kuchli rejimda):** ko‘ylakda `animatsiya: "parda"`
