@@ -28,6 +28,8 @@ const TILLAR = {
     telegramda: "Telegramda yozish",
     narxSorov: "Narxi so‘rov bo‘yicha",
     valyuta: "so‘m",
+    bolimlar: "Bo‘limlar",
+    tezOrada: "Bu bo‘limga tez orada yangi kiyimlar qo‘shiladi.",
   },
   ru: {
     tilNomi: "Русский",
@@ -48,6 +50,8 @@ const TILLAR = {
     telegramda: "Написать в Telegram",
     narxSorov: "Цена по запросу",
     valyuta: "сум",
+    bolimlar: "Разделы",
+    tezOrada: "Скоро в этом разделе появятся новые модели.",
   },
   en: {
     tilNomi: "English",
@@ -68,6 +72,8 @@ const TILLAR = {
     telegramda: "Message on Telegram",
     narxSorov: "Price on request",
     valyuta: "UZS",
+    bolimlar: "Sections",
+    tezOrada: "New pieces are coming to this section soon.",
   },
 };
 

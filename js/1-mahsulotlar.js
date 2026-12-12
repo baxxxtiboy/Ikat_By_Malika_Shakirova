@@ -36,9 +36,25 @@ const RANGLAR = {
   grafit:  { nomi: { uz: "Grafit",       ru: "Графитовый",     en: "Graphite" }, tus1: "#2e2a27", tus2: "#d99a5e" },
   pushti:  { nomi: { uz: "Qizil-pushti", ru: "Красно-розовый", en: "Red-pink" }, tus1: "#d8325f", tus2: "#f6a0c6" },
   ametist: { nomi: { uz: "Ametist",      ru: "Аметистовый",    en: "Amethyst" }, tus1: "#53206a", tus2: "#d872d0" },
+  nefrit:  { nomi: { uz: "Nefrit",       ru: "Нефритовый",     en: "Jade" },      tus1: "#6f9a5e", tus2: "#d9cf9a" },
+  malaxit: { nomi: { uz: "Malaxit",      ru: "Малахитовый",    en: "Malachite" }, tus1: "#2c4434", tus2: "#cdb47e" },
+  firuza:  { nomi: { uz: "Firuza",       ru: "Бирюзовый",      en: "Turquoise" }, tus1: "#1d97a8", tus2: "#a6e3d6" },
+  indigo:  { nomi: { uz: "Indigo",       ru: "Индиго",         en: "Indigo" },    tus1: "#2c4777", tus2: "#d8c7a6" },
+  marjon:  { nomi: { uz: "Marjon",       ru: "Коралловый",     en: "Coral" },     tus1: "#c8402a", tus2: "#efc48e" },
+  granat:  { nomi: { uz: "Granat",       ru: "Гранатовый",     en: "Garnet" },    tus1: "#8a2140", tus2: "#ebcfb4" },
+};
+
+/* --- BO‘LIMLAR (katalog tepasidagi tugmalar) ---
+   Har bir to‘plam shulardan biriga tegishli (to‘plamdagi bolim: "...").
+   Ichida kiyim bo‘lmagan bo‘limda "tez orada" degan yozuv chiqadi.        */
+const BOLIMLAR = {
+  koylak:  { nomi: { uz: "Ko‘ylak",      ru: "Платье",          en: "Dress" } },
+  kostyum: { nomi: { uz: "Shim-kostyum", ru: "Брючный костюм",  en: "Trouser Suit" } },
+  chapan:  { nomi: { uz: "Chopon",       ru: "Чапан",           en: "Chapan" } },
 };
 
 /* --- To‘plamlar (katalogdagi bo‘limlar) ---
+   bolim       — yuqoridagi BOLIMLAR dan biri
    nomi        — bo‘lim nomi
    koylakNomi  — shu bo‘limdagi kiyimlar nomi (rangi alohida yoziladi)
    tavsif      — bo‘lim va undagi kiyimlar tavsifi
@@ -47,6 +63,7 @@ const RANGLAR = {
    Yangi to‘plam: shu yerga yangi blok qo‘shing, ko‘ylakda toplam: "uning-nomi"  */
 const TOPLAMLAR = {
   gulzor: {
+    bolim: "koylak",
     nomi:       { uz: "Gulzor",          ru: "Цветущий сад",            en: "Flower Garden" },
     koylakNomi: { uz: "Gulzor ko‘ylak",  ru: "Платье «Цветущий сад»",  en: "Flower Garden Dress" },
     tavsif: {
@@ -62,6 +79,7 @@ const TOPLAMLAR = {
     ],
   },
   shohona: {
+    bolim: "koylak",
     nomi:       { uz: "Shohona",          ru: "Царственные платья",  en: "Regal Gowns" },
     koylakNomi: { uz: "Shohona ko‘ylak",  ru: "Царственное платье",  en: "Regal Gown" },
     tavsif: {
@@ -77,6 +95,7 @@ const TOPLAMLAR = {
     ],
   },
   kostyum: {
+    bolim: "kostyum",
     nomi:       { uz: "Kimono shim-kostyum",  ru: "Брючный костюм кимоно",  en: "Kimono Trouser Suit" },
     koylakNomi: { uz: "Kimono shim-kostyum",  ru: "Брючный костюм кимоно",  en: "Kimono Trouser Suit" },
     tavsif: {
@@ -92,6 +111,7 @@ const TOPLAMLAR = {
     ],
   },
   monro: {
+    bolim: "koylak",
     nomi:       { uz: "Monro",               ru: "Монро",                en: "Monroe" },
     koylakNomi: { uz: "Monro",  ru: "Монро",  en: "Monroe" },
     tavsif: {
@@ -104,6 +124,22 @@ const TOPLAMLAR = {
       { nomi: { uz: "Belbog‘", ru: "Пояс",  en: "Belt" },     x: 51, y: 44, zoom: 2.8 },
       { nomi: { uz: "Yeng",    ru: "Рукав", en: "Sleeve" },   x: 39, y: 52, zoom: 2.6 },
       { nomi: { uz: "Etak",    ru: "Юбка",  en: "Skirt" },    x: 50, y: 68, zoom: 2.2 },
+    ],
+  },
+  bant: {
+    bolim: "koylak",
+    nomi:       { uz: "Bantli midi",  ru: "Миди с бантом",  en: "Bow Midi" },
+    koylakNomi: { uz: "Bantli midi",  ru: "Миди с бантом",  en: "Bow Midi" },
+    tavsif: {
+      uz: "O‘ralma midi ko‘ylak: V shaklidagi yoqa, qaytarma qisqa yeng, bantli belbog‘ va keng etak.",
+      ru: "Платье миди на запах: V-образный вырез, короткие рукава с отворотом, пояс с бантом и пышная юбка.",
+      en: "Wrap midi dress with a V-neckline, short cuffed sleeves, a bow belt and a full skirt.",
+    },
+    detallar: [
+      { nomi: { uz: "Yoqa",    ru: "Вырез", en: "Neckline" }, x: 50, y: 24, zoom: 3.0 },
+      { nomi: { uz: "Bant",    ru: "Бант",  en: "Bow" },      x: 50, y: 35, zoom: 2.8 },
+      { nomi: { uz: "Yeng",    ru: "Рукав", en: "Sleeve" },   x: 35, y: 24, zoom: 3.0 },
+      { nomi: { uz: "Etak",    ru: "Юбка",  en: "Skirt" },    x: 50, y: 55, zoom: 2.0 },
     ],
   },
 };
@@ -147,6 +183,14 @@ const MAHSULOTLAR = [
   { id: "midi-sariq",    toplam: "monro", rang: "grafit",  rasm: "rasmlar/midi-sariq.jpg",    narx: 0, olchamlar: [], animatsiya: "parda" },
   { id: "midi-pushti",   toplam: "monro", rang: "pushti",  rasm: "rasmlar/midi-pushti.jpg",   narx: 0, olchamlar: [], animatsiya: "olmos" },
   { id: "midi-binafsha", toplam: "monro", rang: "ametist", rasm: "rasmlar/midi-binafsha.jpg", narx: 0, olchamlar: [], animatsiya: "yulduz" },
+
+  /* ---------- BANTLI MIDI ---------- */
+  { id: "bant-nefrit",  toplam: "bant", rang: "nefrit",  rasm: "rasmlar/bant-nefrit.jpg",  narx: 0, olchamlar: [], animatsiya: "iplar" },
+  { id: "bant-malaxit", toplam: "bant", rang: "malaxit", rasm: "rasmlar/bant-malaxit.jpg", narx: 0, olchamlar: [], animatsiya: "gavhar" },
+  { id: "bant-firuza",  toplam: "bant", rang: "firuza",  rasm: "rasmlar/bant-firuza.jpg",  narx: 0, olchamlar: [], animatsiya: "zina" },
+  { id: "bant-indigo",  toplam: "bant", rang: "indigo",  rasm: "rasmlar/bant-indigo.jpg",  narx: 0, olchamlar: [], animatsiya: "parda" },
+  { id: "bant-marjon",  toplam: "bant", rang: "marjon",  rasm: "rasmlar/bant-marjon.jpg",  narx: 0, olchamlar: [], animatsiya: "olmos" },
+  { id: "bant-granat",  toplam: "bant", rang: "granat",  rasm: "rasmlar/bant-granat.jpg",  narx: 0, olchamlar: [], animatsiya: "yulduz" },
 ];
 
 /* --- Qisqa yozuvlarni to‘liq qiladi (bu qismni o‘zgartirish shart emas) ---

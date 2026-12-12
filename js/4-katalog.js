@@ -92,25 +92,54 @@ const kartaHtml = (m) => `
     </span>
   </a>`;
 
+// Hozir qaysi bo‘lim ochiq (boshida birinchisi: Ko‘ylak)
+let tanlanganBolim = Object.keys(BOLIMLAR)[0];
+
 function katalogniChiz() {
-  topish("#katalog").innerHTML = Object.entries(TOPLAMLAR).map(([kalit, toplam]) => {
-    const ichidagi = MAHSULOTLAR.filter((m) => m.toplam === kalit);
-    if (!ichidagi.length) return "";
-    return `
-      <section class="toplam" aria-labelledby="t-${kalit}">
-        <header class="toplam-bosh">
-          <h2 id="t-${kalit}">${matn(tarjima(toplam.nomi))}</h2>
-          <p>${matn(tarjima(toplam.tavsif))}</p>
-        </header>
-        <div class="qator">${ichidagi.map(kartaHtml).join("")}</div>
-      </section>`;
-  }).join("");
+  // 1) Bo‘lim tugmalari: Ko‘ylak | Shim-kostyum | Chopon
+  const tugmalar = Object.entries(BOLIMLAR).map(([kalit, bolim]) => `
+    <button type="button" class="bolim" data-bolim="${kalit}" aria-pressed="${kalit === tanlanganBolim}">
+      ${matn(tarjima(bolim.nomi))}
+    </button>`).join("");
+
+  // 2) Tanlangan bo‘limdagi to‘plamlar
+  const toplamlar = Object.entries(TOPLAMLAR)
+    .filter(([, toplam]) => toplam.bolim === tanlanganBolim)
+    .map(([kalit, toplam]) => {
+      const ichidagi = MAHSULOTLAR.filter((m) => m.toplam === kalit);
+      if (!ichidagi.length) return "";
+      return `
+        <section class="toplam" aria-labelledby="t-${kalit}">
+          <header class="toplam-bosh">
+            <h2 id="t-${kalit}">${matn(tarjima(toplam.nomi))}</h2>
+            <p>${matn(tarjima(toplam.tavsif))}</p>
+          </header>
+          <div class="qator">${ichidagi.map(kartaHtml).join("")}</div>
+        </section>`;
+    }).join("");
+
+  topish("#katalog").innerHTML =
+    `<nav class="bolimlar" aria-label="${matn(yozuv("bolimlar"))}">${tugmalar}</nav>` +
+    (toplamlar || `<p class="bolim-bosh">${matn(yozuv("tezOrada"))}</p>`);   // bo‘sh bo‘lim
 
   document.querySelectorAll(".karta-rasm").forEach(qiyshaytir);
 }
 
-// Kartochka bosilganda mahsulot oynasi ochiladi (5-oyna.js)
+// Bo‘lim tugmasi bosilganda: katalog qayta chiziladi, kartochkalar asta chiqadi
+function bolimniTanla(kalit) {
+  if (kalit === tanlanganBolim) return;
+  tanlanganBolim = kalit;
+  katalogniChiz();
+  topish(`[data-bolim="${kalit}"]`).focus();
+  requestAnimationFrame(() => requestAnimationFrame(() =>
+    document.querySelectorAll(".karta-rasm").forEach((r) => r.classList.add("ochilgan"))));
+}
+
+// Kartochka yoki bo‘lim tugmasi bosilganda
 topish("#katalog").addEventListener("click", (e) => {
+  const bolim = e.target.closest("[data-bolim]");
+  if (bolim) return bolimniTanla(bolim.dataset.bolim);
+
   const karta = e.target.closest(".karta");
   if (!karta || e.ctrlKey || e.metaKey) return;
   e.preventDefault();

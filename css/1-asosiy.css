@@ -46,7 +46,7 @@ img, canvas { display: block; max-width: 100%; }
 /* ---------- ZUMRAD RAMKA: sakkizburchak, oltin hoshiyali ----------
    --kesim   burchak kesimi
    --hoshiya oltin chiziq qalinligi                                   */
-.zumrad, .zumrad > img, .zumrad > canvas, .rasm-joy, #sahna::before, .tugma, .tugma span, .past-quti, .uchuvchi .yuz, .detal, .olcham, .oyna-boshqaruv button, .tillar button {
+.zumrad, .zumrad > img, .zumrad > canvas, .rasm-joy, #sahna::before, .tugma, .tugma span, .past-quti, .uchuvchi .yuz, .detal, .olcham, .oyna-boshqaruv button, .tillar button, .bolim {
   clip-path: polygon(
     var(--kesim) 0, calc(100% - var(--kesim)) 0,
     100% var(--kesim), 100% calc(100% - var(--kesim)),
@@ -143,6 +143,15 @@ img, canvas { display: block; max-width: 100%; }
 
 /* ---------- KATALOG ---------- */
 #katalog { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(80px, 10vw, 150px); padding: clamp(70px, 9vw, 130px) var(--chet); max-width: 1500px; margin: auto; }
+/* Bo‘lim tugmalari: Ko‘ylak | Shim-kostyum | Chopon */
+.bolimlar { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: calc(-1 * clamp(30px, 5vw, 80px)); }
+.bolim { --kesim: 14px; padding: 16px clamp(20px, 3vw, 36px); font: 500 clamp(1.05rem, 1.8vw, 1.3rem)/1.1 var(--sarlavha); color: var(--oltin-och); background: rgb(4 41 29 / .75); transition: background .3s, color .3s; }
+.bolim:hover { background: var(--zumrad); }
+.bolim[aria-pressed="true"] { background: var(--oltin-metall); color: #17120a; }
+.bolim:focus-visible { outline: 2px solid var(--oltin-och); outline-offset: 4px; }
+/* Ichida kiyim yo‘q bo‘lim (masalan Chopon) */
+.bolim-bosh { text-align: center; font: 500 clamp(1.2rem, 2.4vw, 1.6rem)/1.4 var(--sarlavha); color: var(--matn-xira); padding-block: 40px 60px; text-wrap: balance; }
+
 .toplam-bosh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 40px; margin-bottom: 36px; }
 .toplam-bosh h2 { font-size: clamp(2rem, 4.4vw, 3.6rem); color: var(--oltin-och); }
 .toplam-bosh p { color: var(--matn-xira); }
@@ -195,6 +204,8 @@ img, canvas { display: block; max-width: 100%; }
     margin-inline: calc(var(--chet) * -1); padding-inline: var(--chet); scroll-padding-inline: var(--chet);
   }
   .karta { scroll-snap-align: start; }
+  .bolimlar { gap: 6px; }
+  .bolim { --kesim: 10px; padding: 12px 13px; font-size: .95rem; }
 }
 
 /* Animatsiya o‘chirilganda (1-mahsulotlar.js, animatsiyaDoim: false) */
