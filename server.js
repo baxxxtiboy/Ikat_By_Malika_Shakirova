@@ -21,6 +21,8 @@ const TURLAR = {
   ".svg": "image/svg+xml",
   ".mp4": "video/mp4",
   ".woff2": "font/woff2",
+  ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
 };
 
 const server = http.createServer((sorov, javob) => {
@@ -45,7 +47,8 @@ const server = http.createServer((sorov, javob) => {
   const fayl = path.join(__dirname, manzil === "/" ? "index.html" : manzil);
   const nisbiy = path.relative(__dirname, fayl);
   const tur = TURLAR[path.extname(fayl).toLowerCase()];
-  const mumkin = nisbiy === "index.html" || RUXSAT.includes(nisbiy.split(path.sep)[0]);
+  const ILDIZ = ["index.html", "robots.txt", "sitemap.xml"];   // Google uchun fayllar
+  const mumkin = ILDIZ.includes(nisbiy) || RUXSAT.includes(nisbiy.split(path.sep)[0]);
   if (!mumkin || !tur) return xato(404, "Topilmadi");
 
   fs.stat(fayl, (e, malumot) => {

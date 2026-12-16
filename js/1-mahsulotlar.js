@@ -126,22 +126,52 @@ const TOPLAMLAR = {
       { nomi: { uz: "Etak",    ru: "Юбка",  en: "Skirt" },    x: 50, y: 68, zoom: 2.2 },
     ],
   },
-  bant: {
-    bolim: "koylak",
-    nomi:       { uz: "Bantli midi",  ru: "Миди с бантом",  en: "Bow Midi" },
-    koylakNomi: { uz: "Bantli midi",  ru: "Миди с бантом",  en: "Bow Midi" },
-    tavsif: {
-      uz: "O‘ralma midi ko‘ylak: V shaklidagi yoqa, qaytarma qisqa yeng, bantli belbog‘ va keng etak.",
-      ru: "Платье миди на запах: V-образный вырез, короткие рукава с отворотом, пояс с бантом и пышная юбка.",
-      en: "Wrap midi dress with a V-neckline, short cuffed sleeves, a bow belt and a full skirt.",
-    },
-    detallar: [
-      { nomi: { uz: "Yoqa",    ru: "Вырез", en: "Neckline" }, x: 50, y: 24, zoom: 3.0 },
-      { nomi: { uz: "Bant",    ru: "Бант",  en: "Bow" },      x: 50, y: 35, zoom: 2.8 },
-      { nomi: { uz: "Yeng",    ru: "Рукав", en: "Sleeve" },   x: 35, y: 24, zoom: 3.0 },
-      { nomi: { uz: "Etak",    ru: "Юбка",  en: "Skirt" },    x: 50, y: 55, zoom: 2.0 },
-    ],
+};
+
+/* --- Monro ichidagi qisqa yengli, bantli ko‘ylaklar ---
+   Rasmlari boshqacha bo‘lgani uchun tavsifi va yaqindan ko‘rish nuqtalari o‘zgacha.
+   Pastda "...BANTLI" deb yozilgan ko‘ylaklarga shu qo‘shiladi.            */
+const BANTLI = {
+  tavsif: {
+    uz: "O‘ralma midi ko‘ylak: V shaklidagi yoqa, qaytarma qisqa yeng, bantli belbog‘ va keng etak.",
+    ru: "Платье миди на запах: V-образный вырез, короткие рукава с отворотом, пояс с бантом и пышная юбка.",
+    en: "Wrap midi dress with a V-neckline, short cuffed sleeves, a bow belt and a full skirt.",
   },
+  detallar: [
+    { nomi: { uz: "Yoqa",    ru: "Вырез", en: "Neckline" }, x: 50, y: 24, zoom: 3.0 },
+    { nomi: { uz: "Bant",    ru: "Бант",  en: "Bow" },      x: 50, y: 35, zoom: 2.8 },
+    { nomi: { uz: "Yeng",    ru: "Рукав", en: "Sleeve" },   x: 35, y: 24, zoom: 3.0 },
+    { nomi: { uz: "Etak",    ru: "Юбка",  en: "Skirt" },    x: 50, y: 55, zoom: 2.0 },
+  ],
+};
+
+/* --- 2026-yil dekabrda qo‘shilgan Shohona va Kostyum rasmlari ---
+   Model turishi boshqacha, shuning uchun tavsif va yaqindan ko‘rish nuqtalari o‘zgacha. */
+const SHOHONA_YANGI = {
+  tavsif: {
+    uz: "Pastga kengayuvchi uzun o‘ralma ko‘ylak: V shaklidagi yoqa, juda keng yenglar va belbog‘.",
+    ru: "Длинное платье на запах, расширяющееся книзу: V-образный вырез, очень широкие рукава и пояс.",
+    en: "Long flared wrap gown with a V-neckline, very wide sleeves and a tie belt.",
+  },
+  detallar: [
+    { nomi: { uz: "Yoqa",    ru: "Вырез", en: "Neckline" }, x: 50, y: 33, zoom: 3.0 },
+    { nomi: { uz: "Belbog‘", ru: "Пояс",  en: "Belt" },     x: 50, y: 43, zoom: 2.8 },
+    { nomi: { uz: "Yeng",    ru: "Рукав", en: "Sleeve" },   x: 35, y: 50, zoom: 2.6 },
+    { nomi: { uz: "Etak",    ru: "Юбка",  en: "Skirt" },    x: 50, y: 78, zoom: 2.0 },
+  ],
+};
+const KOSTYUM_YANGI = {
+  tavsif: {
+    uz: "Keng yengli kimono kamzul, belbog‘ va pastga kengayuvchi keng shim.",
+    ru: "Жакет-кимоно с широкими рукавами, пояс и широкие расклешённые брюки.",
+    en: "A kimono jacket with wide sleeves, a tie belt and wide flared trousers.",
+  },
+  detallar: [
+    { nomi: { uz: "Yoqa",    ru: "Вырез", en: "Neckline" }, x: 51, y: 34, zoom: 3.0 },
+    { nomi: { uz: "Belbog‘", ru: "Пояс",  en: "Belt" },     x: 51, y: 43, zoom: 2.8 },
+    { nomi: { uz: "Yeng",    ru: "Рукав", en: "Sleeve" },   x: 39, y: 46, zoom: 2.8 },
+    { nomi: { uz: "Shim",    ru: "Брюки", en: "Trousers" }, x: 51, y: 76, zoom: 2.0 },
+  ],
 };
 
 /* --- Mahsulotlar ---
@@ -154,6 +184,7 @@ const TOPLAMLAR = {
    Ixtiyoriy:
    nomi       — o‘zgacha nom kerak bo‘lsa (bo‘lmasa to‘plamning koylakNomi)
    tavsif     — o‘zgacha tavsif kerak bo‘lsa (bo‘lmasa to‘plamning tavsifi)
+   detallar   — o‘zgacha yaqindan ko‘rish nuqtalari (bo‘lmasa to‘plamniki)
    animatsiya — "kuchli" rejimdagi effekt: "iplar" "olmos" "parda" "zina" "yulduz" "gavhar" */
 const MAHSULOTLAR = [
   /* ---------- GULZOR ---------- */
@@ -169,6 +200,12 @@ const MAHSULOTLAR = [
   { id: "shohona-jigarrang", toplam: "shohona", rang: "grafit",  rasm: "rasmlar/shohona-jigarrang.jpg", narx: 0, olchamlar: [], animatsiya: "parda" },
   { id: "shohona-pushti",    toplam: "shohona", rang: "pushti",  rasm: "rasmlar/shohona-pushti.jpg",    narx: 0, olchamlar: [], animatsiya: "olmos" },
   { id: "shohona-binafsha",  toplam: "shohona", rang: "ametist", rasm: "rasmlar/shohona-binafsha.jpg",  narx: 0, olchamlar: [], animatsiya: "yulduz" },
+  { id: "shohona-nefrit",  toplam: "shohona", rang: "nefrit",  rasm: "rasmlar/shohona-nefrit.jpg",   narx: 0, olchamlar: [], animatsiya: "iplar",  ...SHOHONA_YANGI },
+  { id: "shohona-malaxit", toplam: "shohona", rang: "malaxit", rasm: "rasmlar/shohona-malaxit.jpg",  narx: 0, olchamlar: [], animatsiya: "gavhar", ...SHOHONA_YANGI },
+  { id: "shohona-firuza",  toplam: "shohona", rang: "firuza",  rasm: "rasmlar/shohona-firuza.jpg",   narx: 0, olchamlar: [], animatsiya: "zina",   ...SHOHONA_YANGI },
+  { id: "shohona-indigo",  toplam: "shohona", rang: "indigo",  rasm: "rasmlar/shohona-indigo.jpg",   narx: 0, olchamlar: [], animatsiya: "parda",  ...SHOHONA_YANGI },
+  { id: "shohona-marjon",  toplam: "shohona", rang: "marjon",  rasm: "rasmlar/shohona-marjon.jpg",   narx: 0, olchamlar: [], animatsiya: "olmos",  ...SHOHONA_YANGI },
+  { id: "shohona-granat",  toplam: "shohona", rang: "granat",  rasm: "rasmlar/shohona-granat.jpg",   narx: 0, olchamlar: [], animatsiya: "yulduz", ...SHOHONA_YANGI },
 
   /* ---------- KOSTYUMLAR ---------- */
   { id: "kostyum-yashil",    toplam: "kostyum", rang: "zumrad",  rasm: "rasmlar/kostyum-yashil.jpg",    narx: 0, olchamlar: [], animatsiya: "zina" },
@@ -176,6 +213,9 @@ const MAHSULOTLAR = [
   { id: "kostyum-jigarrang", toplam: "kostyum", rang: "grafit",  rasm: "rasmlar/kostyum-jigarrang.jpg", narx: 0, olchamlar: [], animatsiya: "parda" },
   { id: "kostyum-pushti",    toplam: "kostyum", rang: "pushti",  rasm: "rasmlar/kostyum-pushti.jpg",    narx: 0, olchamlar: [], animatsiya: "olmos" },
   { id: "kostyum-binafsha",  toplam: "kostyum", rang: "ametist", rasm: "rasmlar/kostyum-binafsha.jpg",  narx: 0, olchamlar: [], animatsiya: "yulduz" },
+  { id: "kostyum-malaxit", toplam: "kostyum", rang: "malaxit", rasm: "rasmlar/kostyum-malaxit.jpg",  narx: 0, olchamlar: [], animatsiya: "gavhar", ...KOSTYUM_YANGI },
+  { id: "kostyum-firuza",  toplam: "kostyum", rang: "firuza",  rasm: "rasmlar/kostyum-firuza.jpg",   narx: 0, olchamlar: [], animatsiya: "zina",   ...KOSTYUM_YANGI },
+  { id: "kostyum-granat",  toplam: "kostyum", rang: "granat",  rasm: "rasmlar/kostyum-granat.jpg",   narx: 0, olchamlar: [], animatsiya: "yulduz", ...KOSTYUM_YANGI },
 
   /* ---------- MONRO ---------- */
   { id: "midi-yashil",   toplam: "monro", rang: "zumrad",  rasm: "rasmlar/midi-yashil.jpg",   narx: 0, olchamlar: [], animatsiya: "gavhar" },
@@ -183,14 +223,13 @@ const MAHSULOTLAR = [
   { id: "midi-sariq",    toplam: "monro", rang: "grafit",  rasm: "rasmlar/midi-sariq.jpg",    narx: 0, olchamlar: [], animatsiya: "parda" },
   { id: "midi-pushti",   toplam: "monro", rang: "pushti",  rasm: "rasmlar/midi-pushti.jpg",   narx: 0, olchamlar: [], animatsiya: "olmos" },
   { id: "midi-binafsha", toplam: "monro", rang: "ametist", rasm: "rasmlar/midi-binafsha.jpg", narx: 0, olchamlar: [], animatsiya: "yulduz" },
-
-  /* ---------- BANTLI MIDI ---------- */
-  { id: "bant-nefrit",  toplam: "bant", rang: "nefrit",  rasm: "rasmlar/bant-nefrit.jpg",  narx: 0, olchamlar: [], animatsiya: "iplar" },
-  { id: "bant-malaxit", toplam: "bant", rang: "malaxit", rasm: "rasmlar/bant-malaxit.jpg", narx: 0, olchamlar: [], animatsiya: "gavhar" },
-  { id: "bant-firuza",  toplam: "bant", rang: "firuza",  rasm: "rasmlar/bant-firuza.jpg",  narx: 0, olchamlar: [], animatsiya: "zina" },
-  { id: "bant-indigo",  toplam: "bant", rang: "indigo",  rasm: "rasmlar/bant-indigo.jpg",  narx: 0, olchamlar: [], animatsiya: "parda" },
-  { id: "bant-marjon",  toplam: "bant", rang: "marjon",  rasm: "rasmlar/bant-marjon.jpg",  narx: 0, olchamlar: [], animatsiya: "olmos" },
-  { id: "bant-granat",  toplam: "bant", rang: "granat",  rasm: "rasmlar/bant-granat.jpg",  narx: 0, olchamlar: [], animatsiya: "yulduz" },
+  /* Monro: qisqa yengli, bantli */
+  { id: "bant-nefrit",  toplam: "monro", rang: "nefrit",  rasm: "rasmlar/bant-nefrit.jpg",  narx: 0, olchamlar: [], animatsiya: "iplar",  ...BANTLI },
+  { id: "bant-malaxit", toplam: "monro", rang: "malaxit", rasm: "rasmlar/bant-malaxit.jpg", narx: 0, olchamlar: [], animatsiya: "gavhar", ...BANTLI },
+  { id: "bant-firuza",  toplam: "monro", rang: "firuza",  rasm: "rasmlar/bant-firuza.jpg",  narx: 0, olchamlar: [], animatsiya: "zina",   ...BANTLI },
+  { id: "bant-indigo",  toplam: "monro", rang: "indigo",  rasm: "rasmlar/bant-indigo.jpg",  narx: 0, olchamlar: [], animatsiya: "parda",  ...BANTLI },
+  { id: "bant-marjon",  toplam: "monro", rang: "marjon",  rasm: "rasmlar/bant-marjon.jpg",  narx: 0, olchamlar: [], animatsiya: "olmos",  ...BANTLI },
+  { id: "bant-granat",  toplam: "monro", rang: "granat",  rasm: "rasmlar/bant-granat.jpg",  narx: 0, olchamlar: [], animatsiya: "yulduz", ...BANTLI },
 ];
 
 /* --- Qisqa yozuvlarni to‘liq qiladi (bu qismni o‘zgartirish shart emas) ---
@@ -200,4 +239,5 @@ MAHSULOTLAR.forEach((m) => {
   if (typeof m.rang === "string") m.rang = RANGLAR[m.rang];
   m.nomi = m.nomi || toplam.koylakNomi;
   m.tavsif = m.tavsif || toplam.tavsif;
+  m.detallar = m.detallar || toplam.detallar;
 });

@@ -31,6 +31,22 @@ let navbatRaqam = 0;       // tez-tez bosilganda eski animatsiyani bekor qiladi
 const topMahsulot = (id) => MAHSULOTLAR.find((m) => m.id === id);
 const kut = (ms) => new Promise((r) => setTimeout(r, HARAKAT_KAM ? 0 : ms));
 
+/* ---------- Buyurtma tugmasi ----------
+   Telegram tayyor xabar bilan ochiladi: kiyim nomi, rangi, o‘lchami va havolasi.
+   Xaridor faqat "yuborish" ni bosadi.                                    */
+let tanlanganOlcham = null;
+
+function buyurtmaHavolasi(m) {
+  const qatorlar = [
+    yozuv("buyurtmaXabar"),
+    `${tarjima(m.nomi)}, ${tarjima(m.rang.nomi)}`,
+  ];
+  if (tanlanganOlcham) qatorlar.push(`${yozuv("olcham")}: ${tanlanganOlcham}`);
+  if (location.protocol.startsWith("http")) qatorlar.push(location.origin + location.pathname + "#" + m.id);
+  topish('#oyna [data-telegram="tugma"]').href =
+    "https://t.me/" + DOKON.telegram + "?text=" + encodeURIComponent(qatorlar.join("\n"));
+}
+
 /* ---------- Ma’lumotlarni yozish ---------- */
 function malumotniYoz(m) {
   const toplam = TOPLAMLAR[m.toplam];
@@ -55,12 +71,16 @@ function malumotniYoz(m) {
 
   topish("#o-ranglar").innerHTML = qardoshlar.map((x) => rangTugma(x, x === m)).join("");
 
+  // O‘lchamlar: bosilgani buyurtma xabariga yoziladi
+  if (!m.olchamlar.includes(tanlanganOlcham)) tanlanganOlcham = null;
   topish("#o-olchamlar").hidden = !m.olchamlar.length;
-  topish("#o-olchamlar div").innerHTML = m.olchamlar.map((o) => `<span class="olcham">${matn(o)}</span>`).join("");
+  topish("#o-olchamlar div").innerHTML = m.olchamlar.map((o) =>
+    `<button type="button" class="olcham" data-olcham="${matn(o)}" aria-pressed="${o === tanlanganOlcham}">${matn(o)}</button>`).join("");
+  buyurtmaHavolasi(m);
 
   const detalTugma = (nomi, i) =>
     `<button type="button" class="detal" data-detal="${i}" aria-pressed="${i === -1}">${matn(nomi)}</button>`;
-  topish("#o-detallar").innerHTML = detalTugma(yozuv("toliq"), -1) + toplam.detallar.map((d, i) => detalTugma(tarjima(d.nomi), i)).join("");
+  topish("#o-detallar").innerHTML = detalTugma(yozuv("toliq"), -1) + m.detallar.map((d, i) => detalTugma(tarjima(d.nomi), i)).join("");
 
   // Oyna orqasidagi yorug‘lik ko‘ylak rangiga moslashadi
   oyna.style.setProperty("--tus", m.rang.tus1);
@@ -71,7 +91,7 @@ function malumotniYoz(m) {
 /* ---------- Detalga yaqinlashish ---------- */
 function yaqinlashtir(raqam) {
   yaqinRaqam = raqam;
-  const d = TOPLAMLAR[ochiq.toplam].detallar[raqam];
+  const d = ochiq.detallar[raqam];
   topish("#o-detallar").querySelectorAll(".detal").forEach((b) =>
     b.setAttribute("aria-pressed", Number(b.dataset.detal) === raqam));
   const s = sahna.getBoundingClientRect();
@@ -307,6 +327,16 @@ topish("#o-ranglar").addEventListener("click", (e) => {
 topish("#o-detallar").addEventListener("click", (e) => {
   const t = e.target.closest("[data-detal]");
   if (t) yaqinlashtir(Number(t.dataset.detal));
+});
+
+topish("#o-olchamlar").addEventListener("click", (e) => {
+  const t = e.target.closest("[data-olcham]");
+  if (!t) return;
+  // Qayta bosilsa tanlov bekor bo‘ladi
+  tanlanganOlcham = tanlanganOlcham === t.dataset.olcham ? null : t.dataset.olcham;
+  topish("#o-olchamlar").querySelectorAll(".olcham").forEach((b) =>
+    b.setAttribute("aria-pressed", b.dataset.olcham === tanlanganOlcham));
+  buyurtmaHavolasi(ochiq);
 });
 
 // Til almashganda ochiq mahsulot matni ham almashadi

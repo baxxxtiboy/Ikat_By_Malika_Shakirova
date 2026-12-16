@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ikat-katalog.onrender.com/sitemap.xml
