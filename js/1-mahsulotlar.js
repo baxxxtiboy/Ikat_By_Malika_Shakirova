@@ -145,10 +145,10 @@ const TOPLAMLAR = {
       en: "Long open-front chapan with a stand collar, wide sleeves, a tasselled belt and a slight train.",
     },
     detallar: [
-      { nomi: { uz: "Yoqa",    ru: "Воротник", en: "Collar" }, x: 49, y: 21, zoom: 3.0 },
-      { nomi: { uz: "Belbog‘", ru: "Пояс",     en: "Belt" },   x: 42, y: 36, zoom: 2.8 },
-      { nomi: { uz: "Yeng",    ru: "Рукав",    en: "Sleeve" }, x: 58, y: 41, zoom: 2.8 },
-      { nomi: { uz: "Etak",    ru: "Подол",    en: "Hem" },    x: 49, y: 76, zoom: 2.0 },
+      { nomi: { uz: "Yoqa",    ru: "Воротник", en: "Collar" }, x: 46, y: 30, zoom: 3.0 },
+      { nomi: { uz: "Belbog‘", ru: "Пояс",     en: "Belt" },   x: 42, y: 42, zoom: 2.8 },
+      { nomi: { uz: "Yeng",    ru: "Рукав",    en: "Sleeve" }, x: 56, y: 47, zoom: 2.8 },
+      { nomi: { uz: "Etak",    ru: "Подол",    en: "Hem" },    x: 48, y: 78, zoom: 2.0 },
     ],
   },
 };
