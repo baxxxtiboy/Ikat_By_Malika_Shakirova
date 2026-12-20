@@ -113,10 +113,10 @@ const TOPLAMLAR = {
       en: "A kimono jacket with wide sleeves, a tasselled belt and flared trousers.",
     },
     detallar: [
-      { nomi: { uz: "Yoqa",    ru: "Вырез", en: "Neckline" }, x: 53, y: 41, zoom: 3.0 },
-      { nomi: { uz: "Belbog‘", ru: "Пояс",  en: "Belt" },     x: 54, y: 51, zoom: 2.6 },
-      { nomi: { uz: "Yeng",    ru: "Рукав", en: "Sleeve" },   x: 40, y: 58, zoom: 2.6 },
-      { nomi: { uz: "Shim",    ru: "Брюки", en: "Trousers" }, x: 56, y: 82, zoom: 2.0 },
+      { nomi: { uz: "Yoqa",    ru: "Вырез", en: "Neckline" }, x: 50, y: 32, zoom: 3.0 },
+      { nomi: { uz: "Belbog‘", ru: "Пояс",  en: "Belt" },     x: 50, y: 42, zoom: 2.6 },
+      { nomi: { uz: "Yeng",    ru: "Рукав", en: "Sleeve" },   x: 33, y: 50, zoom: 2.6 },
+      { nomi: { uz: "Shim",    ru: "Брюки", en: "Trousers" }, x: 55, y: 79, zoom: 2.0 },
     ],
   },
   monro: {
@@ -129,10 +129,10 @@ const TOPLAMLAR = {
       en: "Belted midi dress with a V-neckline, wide bell sleeves and a full skirt.",
     },
     detallar: [
-      { nomi: { uz: "Yoqa",    ru: "Вырез", en: "Neckline" }, x: 51, y: 39, zoom: 3.0 },
-      { nomi: { uz: "Belbog‘", ru: "Пояс",  en: "Belt" },     x: 51, y: 44, zoom: 2.8 },
-      { nomi: { uz: "Yeng",    ru: "Рукав", en: "Sleeve" },   x: 39, y: 52, zoom: 2.6 },
-      { nomi: { uz: "Etak",    ru: "Юбка",  en: "Skirt" },    x: 50, y: 68, zoom: 2.2 },
+      { nomi: { uz: "Yoqa",    ru: "Вырез", en: "Neckline" }, x: 50, y: 32, zoom: 3.0 },
+      { nomi: { uz: "Belbog‘", ru: "Пояс",  en: "Belt" },     x: 50, y: 41, zoom: 2.8 },
+      { nomi: { uz: "Yeng",    ru: "Рукав", en: "Sleeve" },   x: 39, y: 46, zoom: 2.6 },
+      { nomi: { uz: "Etak",    ru: "Юбка",  en: "Skirt" },    x: 50, y: 62, zoom: 2.2 },
     ],
   },
   chapan: {
@@ -145,10 +145,10 @@ const TOPLAMLAR = {
       en: "Long open-front chapan with a stand collar, wide sleeves, a tasselled belt and a slight train.",
     },
     detallar: [
-      { nomi: { uz: "Yoqa",    ru: "Воротник", en: "Collar" }, x: 46, y: 30, zoom: 3.0 },
-      { nomi: { uz: "Belbog‘", ru: "Пояс",     en: "Belt" },   x: 42, y: 42, zoom: 2.8 },
-      { nomi: { uz: "Yeng",    ru: "Рукав",    en: "Sleeve" }, x: 56, y: 47, zoom: 2.8 },
-      { nomi: { uz: "Etak",    ru: "Подол",    en: "Hem" },    x: 48, y: 78, zoom: 2.0 },
+      { nomi: { uz: "Yoqa",    ru: "Воротник", en: "Collar" }, x: 46, y: 31, zoom: 3.0 },
+      { nomi: { uz: "Belbog‘", ru: "Пояс",     en: "Belt" },   x: 42, y: 43, zoom: 2.8 },
+      { nomi: { uz: "Yeng",    ru: "Рукав",    en: "Sleeve" }, x: 56, y: 48, zoom: 2.8 },
+      { nomi: { uz: "Etak",    ru: "Подол",    en: "Hem" },    x: 48, y: 79, zoom: 2.0 },
     ],
   },
 };
@@ -185,13 +185,6 @@ const SHOHONA_YANGI = {
     { nomi: { uz: "Etak",    ru: "Юбка",  en: "Skirt" },    x: 50, y: 78, zoom: 2.0 },
   ],
 };
-// Bu rasmda model yuqoriroq turadi, nuqtalari shuning uchun alohida
-const SHOHONA_BINAFSHA = [
-  { nomi: { uz: "Yoqa",    ru: "Вырез", en: "Neckline" }, x: 52, y: 22, zoom: 3.0 },
-  { nomi: { uz: "Belbog‘", ru: "Пояс",  en: "Belt" },     x: 53, y: 32, zoom: 2.6 },
-  { nomi: { uz: "Yeng",    ru: "Рукав", en: "Sleeve" },   x: 34, y: 41, zoom: 2.6 },
-  { nomi: { uz: "Etak",    ru: "Юбка",  en: "Skirt" },    x: 51, y: 72, zoom: 2.0 },
-];
 const KOSTYUM_YANGI = {
   tavsif: {
     uz: "Keng yengli kimono kamzul, belbog‘ va pastga kengayuvchi keng shim.",
@@ -233,7 +226,7 @@ const MAHSULOTLAR = [
   { id: "shohona-kok",       toplam: "shohona", rang: "sapfir",  rasm: "rasmlar/shohona-kok.jpg",       narx: 8500000, olchamlar: [], animatsiya: "gavhar" },
   { id: "shohona-jigarrang", toplam: "shohona", rang: "grafit",  rasm: "rasmlar/shohona-jigarrang.jpg", narx: 8500000, olchamlar: [], animatsiya: "parda" },
   { id: "shohona-pushti",    toplam: "shohona", rang: "pushti",  rasm: "rasmlar/shohona-pushti.jpg",    narx: 8500000, olchamlar: [], animatsiya: "olmos" },
-  { id: "shohona-binafsha",  toplam: "shohona", rang: "ametist", rasm: "rasmlar/shohona-binafsha.jpg",  narx: 8500000, olchamlar: [], animatsiya: "yulduz", detallar: SHOHONA_BINAFSHA },
+  { id: "shohona-binafsha",  toplam: "shohona", rang: "ametist", rasm: "rasmlar/shohona-binafsha.jpg",  narx: 8500000, olchamlar: [], animatsiya: "yulduz" },
   { id: "shohona-nefrit",  toplam: "shohona", rang: "nefrit",  rasm: "rasmlar/shohona-nefrit.jpg",   narx: 8500000, olchamlar: [], animatsiya: "iplar",  ...SHOHONA_YANGI },
   { id: "shohona-malaxit", toplam: "shohona", rang: "malaxit", rasm: "rasmlar/shohona-malaxit.jpg",  narx: 8500000, olchamlar: [], animatsiya: "gavhar", ...SHOHONA_YANGI },
   { id: "shohona-firuza",  toplam: "shohona", rang: "firuza",  rasm: "rasmlar/shohona-firuza.jpg",   narx: 8500000, olchamlar: [], animatsiya: "zina",   ...SHOHONA_YANGI },
