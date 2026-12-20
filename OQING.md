@@ -27,6 +27,9 @@ Ochish: `index.html` ustiga ikki marta bosing. Hech narsa o‘rnatish kerak emas
 - **Rang nomlari:** `1-mahsulotlar.js` boshidagi `RANGLAR` (bir marta yoziladi, hamma kiyimda o‘zgaradi)
 - **Narx yozish:** `1-mahsulotlar.js` da `narx: 0` o‘rniga `narx: 1500000`
 - **O‘lcham yozish:** `olchamlar: ["S", "M", "L"]`
+- **Belgi qo‘yish (Новинка, Хит, Нет в наличии):** kiyimda `belgi: "yangi"`, `"xit"` yoki `"yoq"`
+- **Bitta kiyimga bir nechta rasm:** `rasmlar: ["rasmlar/orqasi.jpg", "rasmlar/yoni.jpg"]`
+- **Qidiruvda qo‘shimcha so‘z:** `RANGLAR` dagi `boshqa`
 - **Effektni almashtirish (kuchli rejimda):** ko‘ylakda `animatsiya: "parda"`
   (variantlar: `iplar`, `olmos`, `parda`, `zina`, `yulduz`, `gavhar`)
 - **Yangi ko‘ylak:** rasmni `rasmlar` ga tashlang, bitta `{ ... }` blokni nusxalab o‘zgartiring

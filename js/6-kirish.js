@@ -60,7 +60,7 @@ function kartalarniPardala() {
   const kuzatuvchi = new IntersectionObserver((korinish) => {
     korinish.filter((k) => k.isIntersecting).forEach((k) => {
       kuzatuvchi.unobserve(k.target);
-      const karta = k.target.closest(".karta");
+      const karta = k.target.closest(".karta-joy");
       const tartib = [...karta.parentElement.children].indexOf(karta);
       setTimeout(() => pardaniOch(k.target), (tartib % 3) * (SODDA ? 90 : 170));   // birin-ketin
     });

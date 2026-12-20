@@ -52,7 +52,15 @@ function malumotniYoz(m) {
   const toplam = TOPLAMLAR[m.toplam];
   const qardoshlar = MAHSULOTLAR.filter((x) => x.toplam === m.toplam);
 
-  topish("#o-toplam").textContent = tarjima(toplam.nomi);
+  topish("#o-toplam").innerHTML = matn(tarjima(toplam.nomi)) + belgiHtml(m);
+  topish("#o-sevimli").dataset.sevimli = m.id;
+  topish("#o-sevimli").setAttribute("aria-pressed", sevimlilar.has(m.id));
+
+  // Qo‘shimcha rasmlar (bo‘lmasa, qator ko‘rinmaydi)
+  const rasmlar = [m.rasm, ...(m.rasmlar || [])];
+  topish("#o-rasmlar").hidden = rasmlar.length < 2;
+  topish("#o-rasmlar div").innerHTML = rasmlar.map((r, i) =>
+    `<button type="button" class="kichik-rasm" data-rasm="${matn(r)}" aria-pressed="${!i}" aria-label="${matn(yozuv("rasmlar"))} ${i + 1}"><img src="${matn(r)}" alt=""></button>`).join("");
   topish("#o-tavsif").textContent = tarjima(m.tavsif);
   topish("#o-narx").textContent = narxYoz(m.narx);
   topish("#o-rang-nomi").textContent = tarjima(m.rang.nomi);
@@ -86,6 +94,13 @@ function malumotniYoz(m) {
   oyna.style.setProperty("--tus", m.rang.tus1);
   zarra.ranglar = [...ZARRA_RANGLARI, m.rang.tus1, m.rang.tus2, m.rang.tus2];   // uchqunlar ham
   document.title = tarjima(m.nomi) + ", " + tarjima(m.rang.nomi) + " | " + DOKON.nomi;
+}
+
+/* ---------- Boshqa rasmini ko‘rsatish (orqasi, yoni...) ---------- */
+function rasmniTanla(manzil) {
+  sahnaRasm.src = manzil;
+  topish("#o-rasmlar").querySelectorAll("[data-rasm]").forEach((b) =>
+    b.setAttribute("aria-pressed", b.dataset.rasm === manzil));
 }
 
 /* ---------- Detalga yaqinlashish ---------- */
@@ -326,8 +341,19 @@ topish("#o-ranglar").addEventListener("click", (e) => {
 
 topish("#o-detallar").addEventListener("click", (e) => {
   const t = e.target.closest("[data-detal]");
-  if (t) yaqinlashtir(Number(t.dataset.detal));
+  if (!t) return;
+  rasmniTanla(ochiq.rasm);               // nuqtalar asosiy rasmga moslangan
+  yaqinlashtir(Number(t.dataset.detal));
 });
+
+topish("#o-rasmlar").addEventListener("click", (e) => {
+  const t = e.target.closest("[data-rasm]");
+  if (!t) return;
+  yaqinlashtir(-1);
+  rasmniTanla(t.dataset.rasm);
+});
+
+topish("#o-sevimli").addEventListener("click", (e) => sevimliniAlmashtir(e.currentTarget.dataset.sevimli));
 
 topish("#o-olchamlar").addEventListener("click", (e) => {
   const t = e.target.closest("[data-olcham]");
@@ -344,6 +370,7 @@ document.addEventListener("til-almashdi", () => {
   if (!ochiq) return;
   const raqam = yaqinRaqam;
   malumotniYoz(ochiq);
+  rasmniTanla(sahnaRasm.getAttribute("src"));
   sahnaRasm.alt = tarjima(ochiq.nomi);
   yaqinlashtir(raqam);
 });

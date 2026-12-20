@@ -29,19 +29,20 @@ const DOKON = {
 /* --- RANGLAR ---
    Rang nomi shu yerda bir marta yoziladi, hamma ko‘ylak shu yerdan oladi.
    Nomni o‘zgartirsangiz, saytning hamma joyida o‘zgaradi.
+   boshqa     — qidiruvda shu so‘zlar bilan ham topiladi
    tus1, tus2 — rang tugmachasidagi ikki tus                               */
 const RANGLAR = {
-  zumrad:  { nomi: { uz: "Zumrad",       ru: "Изумрудный",     en: "Emerald" },  tus1: "#2f5a1e", tus2: "#c8dc44" },
-  sapfir:  { nomi: { uz: "Sapfir",       ru: "Сапфировый",     en: "Sapphire" }, tus1: "#1f4fb0", tus2: "#8ebcf0" },
-  grafit:  { nomi: { uz: "Grafit",       ru: "Графитовый",     en: "Graphite" }, tus1: "#2e2a27", tus2: "#d99a5e" },
-  pushti:  { nomi: { uz: "Qizil-pushti", ru: "Красно-розовый", en: "Red-pink" }, tus1: "#d8325f", tus2: "#f6a0c6" },
-  ametist: { nomi: { uz: "Ametist",      ru: "Аметистовый",    en: "Amethyst" }, tus1: "#53206a", tus2: "#d872d0" },
-  nefrit:  { nomi: { uz: "Nefrit",       ru: "Нефритовый",     en: "Jade" },      tus1: "#6f9a5e", tus2: "#d9cf9a" },
-  malaxit: { nomi: { uz: "Malaxit",      ru: "Малахитовый",    en: "Malachite" }, tus1: "#2c4434", tus2: "#cdb47e" },
-  firuza:  { nomi: { uz: "Firuza",       ru: "Бирюзовый",      en: "Turquoise" }, tus1: "#1d97a8", tus2: "#a6e3d6" },
-  indigo:  { nomi: { uz: "Indigo",       ru: "Индиго",         en: "Indigo" },    tus1: "#2c4777", tus2: "#d8c7a6" },
-  marjon:  { nomi: { uz: "Marjon",       ru: "Коралловый",     en: "Coral" },     tus1: "#c8402a", tus2: "#efc48e" },
-  granat:  { nomi: { uz: "Granat",       ru: "Гранатовый",     en: "Garnet" },    tus1: "#8a2140", tus2: "#ebcfb4" },
+  zumrad:  { nomi: { uz: "Zumrad",       ru: "Изумрудный",     en: "Emerald" },  tus1: "#2f5a1e", tus2: "#c8dc44", boshqa: "yashil зеленый green" },
+  sapfir:  { nomi: { uz: "Sapfir",       ru: "Сапфировый",     en: "Sapphire" }, tus1: "#1f4fb0", tus2: "#8ebcf0", boshqa: "ko‘k moviy синий голубой blue" },
+  grafit:  { nomi: { uz: "Grafit",       ru: "Графитовый",     en: "Graphite" }, tus1: "#2e2a27", tus2: "#d99a5e", boshqa: "qora kulrang черный серый коричневый black grey gray brown" },
+  pushti:  { nomi: { uz: "Qizil-pushti", ru: "Красно-розовый", en: "Red-pink" }, tus1: "#d8325f", tus2: "#f6a0c6", boshqa: "qizil розовый красный pink red" },
+  ametist: { nomi: { uz: "Ametist",      ru: "Аметистовый",    en: "Amethyst" }, tus1: "#53206a", tus2: "#d872d0", boshqa: "binafsha фиолетовый purple violet" },
+  nefrit:  { nomi: { uz: "Nefrit",       ru: "Нефритовый",     en: "Jade" },      tus1: "#6f9a5e", tus2: "#d9cf9a", boshqa: "yashil зеленый green" },
+  malaxit: { nomi: { uz: "Malaxit",      ru: "Малахитовый",    en: "Malachite" }, tus1: "#2c4434", tus2: "#cdb47e", boshqa: "yashil зеленый green" },
+  firuza:  { nomi: { uz: "Firuza",       ru: "Бирюзовый",      en: "Turquoise" }, tus1: "#1d97a8", tus2: "#a6e3d6", boshqa: "moviy ko‘k голубой teal blue" },
+  indigo:  { nomi: { uz: "Indigo",       ru: "Индиго",         en: "Indigo" },    tus1: "#2c4777", tus2: "#d8c7a6", boshqa: "ko‘k синий blue" },
+  marjon:  { nomi: { uz: "Marjon",       ru: "Коралловый",     en: "Coral" },     tus1: "#c8402a", tus2: "#efc48e", boshqa: "qizil to‘q sariq оранжевый красный orange red" },
+  granat:  { nomi: { uz: "Granat",       ru: "Гранатовый",     en: "Garnet" },    tus1: "#8a2140", tus2: "#ebcfb4", boshqa: "qizil бордовый красный burgundy red" },
 };
 
 /* --- BO‘LIMLAR (katalog tepasidagi tugmalar) ---
@@ -51,6 +52,14 @@ const BOLIMLAR = {
   koylak:  { nomi: { uz: "Ko‘ylak",      ru: "Платье",          en: "Dress" } },
   kostyum: { nomi: { uz: "Shim-kostyum", ru: "Брючный костюм",  en: "Trouser Suit" } },
   chapan:  { nomi: { uz: "Chopon",       ru: "Чапан",           en: "Chapan" } },
+};
+
+/* --- BELGILAR (kartochka ustidagi yozuv) ---
+   Kiyimga qo‘yish:  belgi: "yangi"   yoki "xit", "yoq"                     */
+const BELGILAR = {
+  yangi: { uz: "Yangi",       ru: "Новинка",        en: "New" },
+  xit:   { uz: "Ommabop",     ru: "Хит продаж",     en: "Bestseller" },
+  yoq:   { uz: "Sotuvda yo‘q", ru: "Нет в наличии", en: "Sold out" },
 };
 
 /* --- To‘plamlar (katalogdagi bo‘limlar) ---
@@ -126,6 +135,22 @@ const TOPLAMLAR = {
       { nomi: { uz: "Etak",    ru: "Юбка",  en: "Skirt" },    x: 50, y: 68, zoom: 2.2 },
     ],
   },
+  chapan: {
+    bolim: "chapan",
+    nomi:       { uz: "Ikat chopon",  ru: "Чапан икат",  en: "Ikat Chapan" },
+    koylakNomi: { uz: "Ikat chopon",  ru: "Чапан икат",  en: "Ikat Chapan" },
+    tavsif: {
+      uz: "Oldi ochiladigan uzun chopon: tik yoqa, keng yenglar, popukli belbog‘ va cho‘ziluvchi etak.",
+      ru: "Длинный распашной чапан: воротник-стойка, широкие рукава, пояс с кистями и небольшой шлейф.",
+      en: "Long open-front chapan with a stand collar, wide sleeves, a tasselled belt and a slight train.",
+    },
+    detallar: [
+      { nomi: { uz: "Yoqa",    ru: "Воротник", en: "Collar" }, x: 50, y: 31, zoom: 3.0 },
+      { nomi: { uz: "Belbog‘", ru: "Пояс",     en: "Belt" },   x: 46, y: 43, zoom: 2.8 },
+      { nomi: { uz: "Yeng",    ru: "Рукав",    en: "Sleeve" }, x: 58, y: 46, zoom: 2.8 },
+      { nomi: { uz: "Etak",    ru: "Подол",    en: "Hem" },    x: 50, y: 78, zoom: 2.0 },
+    ],
+  },
 };
 
 /* --- Monro ichidagi qisqa yengli, bantli ko‘ylaklar ---
@@ -138,10 +163,10 @@ const BANTLI = {
     en: "Wrap midi dress with a V-neckline, short cuffed sleeves, a bow belt and a full skirt.",
   },
   detallar: [
-    { nomi: { uz: "Yoqa",    ru: "Вырез", en: "Neckline" }, x: 50, y: 24, zoom: 3.0 },
-    { nomi: { uz: "Bant",    ru: "Бант",  en: "Bow" },      x: 50, y: 35, zoom: 2.8 },
-    { nomi: { uz: "Yeng",    ru: "Рукав", en: "Sleeve" },   x: 35, y: 24, zoom: 3.0 },
-    { nomi: { uz: "Etak",    ru: "Юбка",  en: "Skirt" },    x: 50, y: 55, zoom: 2.0 },
+    { nomi: { uz: "Yoqa",    ru: "Вырез", en: "Neckline" }, x: 50, y: 31, zoom: 3.0 },
+    { nomi: { uz: "Bant",    ru: "Бант",  en: "Bow" },      x: 50, y: 41, zoom: 2.8 },
+    { nomi: { uz: "Yeng",    ru: "Рукав", en: "Sleeve" },   x: 41, y: 33, zoom: 3.0 },
+    { nomi: { uz: "Etak",    ru: "Юбка",  en: "Skirt" },    x: 50, y: 64, zoom: 2.0 },
   ],
 };
 
@@ -182,6 +207,8 @@ const KOSTYUM_YANGI = {
    narx       — raqam yozing (masalan 1500000). 0 bo‘lsa "Narxi so‘rov bo‘yicha"
    olchamlar  — masalan ["S", "M", "L"]. Bo‘sh bo‘lsa ko‘rinmaydi
    Ixtiyoriy:
+   belgi      — yuqoridagi BELGILAR dan biri: "yangi", "xit", "yoq"
+   rasmlar    — qo‘shimcha rasmlar: ["rasmlar/orqasi.jpg", "rasmlar/yoni.jpg"]
    nomi       — o‘zgacha nom kerak bo‘lsa (bo‘lmasa to‘plamning koylakNomi)
    tavsif     — o‘zgacha tavsif kerak bo‘lsa (bo‘lmasa to‘plamning tavsifi)
    detallar   — o‘zgacha yaqindan ko‘rish nuqtalari (bo‘lmasa to‘plamniki)
@@ -213,9 +240,12 @@ const MAHSULOTLAR = [
   { id: "kostyum-jigarrang", toplam: "kostyum", rang: "grafit",  rasm: "rasmlar/kostyum-jigarrang.jpg", narx: 0, olchamlar: [], animatsiya: "parda" },
   { id: "kostyum-pushti",    toplam: "kostyum", rang: "pushti",  rasm: "rasmlar/kostyum-pushti.jpg",    narx: 0, olchamlar: [], animatsiya: "olmos" },
   { id: "kostyum-binafsha",  toplam: "kostyum", rang: "ametist", rasm: "rasmlar/kostyum-binafsha.jpg",  narx: 0, olchamlar: [], animatsiya: "yulduz" },
-  { id: "kostyum-malaxit", toplam: "kostyum", rang: "malaxit", rasm: "rasmlar/kostyum-malaxit.jpg",  narx: 0, olchamlar: [], animatsiya: "gavhar", ...KOSTYUM_YANGI },
-  { id: "kostyum-firuza",  toplam: "kostyum", rang: "firuza",  rasm: "rasmlar/kostyum-firuza.jpg",   narx: 0, olchamlar: [], animatsiya: "zina",   ...KOSTYUM_YANGI },
-  { id: "kostyum-granat",  toplam: "kostyum", rang: "granat",  rasm: "rasmlar/kostyum-granat.jpg",   narx: 0, olchamlar: [], animatsiya: "yulduz", ...KOSTYUM_YANGI },
+  { id: "kostyum-malaxit", toplam: "kostyum", rang: "malaxit", rasm: "rasmlar/kostyum-malaxit.jpg",  narx: 3600000, olchamlar: [], animatsiya: "gavhar", ...KOSTYUM_YANGI },
+  { id: "kostyum-firuza",  toplam: "kostyum", rang: "firuza",  rasm: "rasmlar/kostyum-firuza.jpg",   narx: 3600000, olchamlar: [], animatsiya: "zina",   ...KOSTYUM_YANGI },
+  { id: "kostyum-granat",  toplam: "kostyum", rang: "granat",  rasm: "rasmlar/kostyum-granat.jpg",   narx: 3600000, olchamlar: [], animatsiya: "yulduz", ...KOSTYUM_YANGI },
+  { id: "kostyum-nefrit",  toplam: "kostyum", rang: "nefrit",  rasm: "rasmlar/kostyum-nefrit.jpg",   narx: 3600000, olchamlar: [], belgi: "yangi", animatsiya: "iplar", ...KOSTYUM_YANGI },
+  { id: "kostyum-indigo",  toplam: "kostyum", rang: "indigo",  rasm: "rasmlar/kostyum-indigo.jpg",   narx: 3600000, olchamlar: [], belgi: "yangi", animatsiya: "parda", ...KOSTYUM_YANGI },
+  { id: "kostyum-marjon",  toplam: "kostyum", rang: "marjon",  rasm: "rasmlar/kostyum-marjon.jpg",   narx: 3600000, olchamlar: [], belgi: "yangi", animatsiya: "olmos", ...KOSTYUM_YANGI },
 
   /* ---------- MONRO ---------- */
   { id: "midi-yashil",   toplam: "monro", rang: "zumrad",  rasm: "rasmlar/midi-yashil.jpg",   narx: 0, olchamlar: [], animatsiya: "gavhar" },
@@ -230,6 +260,14 @@ const MAHSULOTLAR = [
   { id: "bant-indigo",  toplam: "monro", rang: "indigo",  rasm: "rasmlar/bant-indigo.jpg",  narx: 0, olchamlar: [], animatsiya: "parda",  ...BANTLI },
   { id: "bant-marjon",  toplam: "monro", rang: "marjon",  rasm: "rasmlar/bant-marjon.jpg",  narx: 0, olchamlar: [], animatsiya: "olmos",  ...BANTLI },
   { id: "bant-granat",  toplam: "monro", rang: "granat",  rasm: "rasmlar/bant-granat.jpg",  narx: 0, olchamlar: [], animatsiya: "yulduz", ...BANTLI },
+
+  /* ---------- CHAPAN ---------- */
+  { id: "chapan-nefrit",   toplam: "chapan", rang: "nefrit",  rasm: "rasmlar/chapan-nefrit.jpg", rasmlar: ["rasmlar/chapan-nefrit-yon.jpg"],    narx: 3600000, olchamlar: [], belgi: "yangi", animatsiya: "iplar" },
+  { id: "chapan-firuza",   toplam: "chapan", rang: "firuza",  rasm: "rasmlar/chapan-firuza.jpg", rasmlar: ["rasmlar/chapan-firuza-yon.jpg"],    narx: 3600000, olchamlar: [], belgi: "yangi", animatsiya: "zina" },
+  { id: "chapan-indigo",   toplam: "chapan", rang: "indigo",  rasm: "rasmlar/chapan-indigo.jpg", rasmlar: ["rasmlar/chapan-indigo-yon.jpg"],    narx: 3600000, olchamlar: [], belgi: "yangi", animatsiya: "parda" },
+  { id: "chapan-marjon",   toplam: "chapan", rang: "marjon",  rasm: "rasmlar/chapan-marjon.jpg", rasmlar: ["rasmlar/chapan-marjon-yon.jpg"],    narx: 3600000, olchamlar: [], belgi: "yangi", animatsiya: "olmos" },
+  { id: "chapan-granat",   toplam: "chapan", rang: "granat",  rasm: "rasmlar/chapan-granat.jpg", rasmlar: ["rasmlar/chapan-granat-yon.jpg"],    narx: 3600000, olchamlar: [], belgi: "yangi", animatsiya: "yulduz" },
+  { id: "chapan-grafit",   toplam: "chapan", rang: "grafit",  rasm: "rasmlar/chapan-grafit.jpg", rasmlar: ["rasmlar/chapan-grafit-yon.jpg"],    narx: 3600000, olchamlar: [], belgi: "yangi", animatsiya: "gavhar" },
 ];
 
 /* --- Qisqa yozuvlarni to‘liq qiladi (bu qismni o‘zgartirish shart emas) ---

@@ -144,11 +144,34 @@ img, canvas { display: block; max-width: 100%; }
 /* ---------- KATALOG ---------- */
 #katalog { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(80px, 10vw, 150px); padding: clamp(70px, 9vw, 130px) var(--chet); max-width: 1500px; margin: auto; }
 /* Bo‘lim tugmalari: Ko‘ylak | Shim-kostyum | Chopon */
-.bolimlar { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: calc(-1 * clamp(30px, 5vw, 80px)); }
+.bolimlar { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .bolim { --kesim: 14px; padding: 16px clamp(20px, 3vw, 36px); font: 500 clamp(1.05rem, 1.8vw, 1.3rem)/1.1 var(--sarlavha); color: var(--oltin-och); background: rgb(4 41 29 / .75); transition: background .3s, color .3s; }
 .bolim:hover { background: var(--zumrad); }
 .bolim[aria-pressed="true"] { background: var(--oltin-metall); color: #17120a; }
 .bolim:focus-visible { outline: 2px solid var(--oltin-och); outline-offset: 4px; }
+/* Qidiruv, rang va sevimlilar */
+.boshqaruv { display: grid; gap: 28px; margin-bottom: calc(-1 * clamp(30px, 5vw, 80px)); }
+.saralash { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 24px; }
+.saralash .ranglar { justify-content: center; gap: 6px; }
+.saralash .rang { width: 34px; height: 44px; }
+#qidiruv {
+  width: min(100%, 260px); padding: 12px 4px; font: inherit; color: var(--matn);
+  background: none; border: 0; border-bottom: 1px solid var(--oltin); border-radius: 0;
+}
+#qidiruv::placeholder { color: var(--matn-xira); opacity: 1; }
+#sevimlilar-tugma { display: inline-flex; align-items: center; gap: 8px; }
+.yurak svg, #sevimlilar-tugma svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.yurak[aria-pressed="true"] svg, #sevimlilar-tugma[aria-pressed="true"] svg { fill: currentColor; }
+.yurak { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--oltin-och); background: rgb(5 7 6 / .6); transition: background .3s; }
+.yurak:hover { background: var(--zumrad); }
+.karta-joy { position: relative; min-width: 0; }
+.karta-joy .yurak { position: absolute; z-index: 2; top: 18px; right: 18px; }
+.belgicha { padding: 5px 12px; font: 500 .85rem/1.3 var(--oddiy); color: #17120a; background: var(--oltin-och); }
+.belgicha[data-belgi="yoq"] { color: var(--matn); background: #3a3833; }
+.karta-rasm .belgicha { position: absolute; z-index: 2; left: 2px; bottom: 34px; }
+.topildi { margin-bottom: 24px; color: var(--matn-xira); }
+#natija { display: contents; }
+
 /* Ichida kiyim yo‘q bo‘lim (masalan Chopon) */
 .bolim-bosh { text-align: center; font: 500 clamp(1.2rem, 2.4vw, 1.6rem)/1.4 var(--sarlavha); color: var(--matn-xira); padding-block: 40px 60px; text-wrap: balance; }
 
@@ -203,7 +226,11 @@ img, canvas { display: block; max-width: 100%; }
     overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
     margin-inline: calc(var(--chet) * -1); padding-inline: var(--chet); scroll-padding-inline: var(--chet);
   }
-  .karta { scroll-snap-align: start; }
+  .karta-joy { scroll-snap-align: start; }
+  /* qidiruv natijasi yonga surilmaydi, 2 ustunda turadi */
+  .qator.natijalar { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 26px 14px; overflow: visible; margin: 0; padding: 0; }
+  .natijalar .karta-matn strong { font-size: 1.05rem; }
+  .natijalar .yurak { top: 8px; right: 8px; }
   .bolimlar { gap: 6px; }
   .bolim { --kesim: 10px; padding: 12px 13px; font-size: .95rem; }
 }
