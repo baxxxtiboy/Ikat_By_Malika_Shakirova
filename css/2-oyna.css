@@ -107,9 +107,11 @@
 
 /* ---------- TELEFON ---------- */
 @media (max-width: 820px) {
-  .oyna-ichi { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 30px; padding: 76px 20px 48px; }
+  .oyna-ichi { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 16px; padding: 76px 20px 48px; }
   #sahna { width: min(100%, 48svh); }
   .oyna-matn { gap: 20px; max-width: none; }
+  #o-ranglar { gap: 8px; }
+  #o-ranglar .rang { width: 40px; height: 50px; }
   .oyna-tepa .tillar { margin-right: 8px; }
   .oyna-tepa .tillar button { width: 36px; }
   .oyna-boshqaruv { gap: 4px; }
