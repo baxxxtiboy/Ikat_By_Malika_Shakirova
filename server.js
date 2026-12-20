@@ -1,11 +1,12 @@
 /* =====================================================================
-   SERVER.JS  —  saytni Render’da ko‘rsatuvchi kichik server
+   SERVER.JS  —  saytni Render’da ko‘rsatuvchi kichik server (bot ham shu yerda: bot.js)
    Faqat pastdagi RUXSAT dagi papkalarni tashqariga beradi.
    Kompyuterda kerak emas: u yerda index.html ni ochish kifoya.
    ===================================================================== */
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const bot = require("./bot.js");
 
 const RUXSAT = ["css", "js", "rasmlar", "shriftlar"];
 
@@ -30,6 +31,7 @@ const server = http.createServer((sorov, javob) => {
     javob.writeHead(kod, { "Content-Type": "text/plain; charset=utf-8" });
     javob.end(yozuv);
   };
+  if (sorov.method === "POST" && sorov.url === "/telegram") return bot.qabulQil(sorov, javob);   // Telegram bot
   if (sorov.method !== "GET" && sorov.method !== "HEAD") return xato(405, "Ruxsat yo‘q");
 
   let manzil;
@@ -73,4 +75,7 @@ const server = http.createServer((sorov, javob) => {
 });
 
 const PORT = process.env.PORT || 3000;
-server.listen(PORT, "0.0.0.0", () => console.log("Sayt ishladi: http://localhost:" + PORT));
+server.listen(PORT, "0.0.0.0", () => {
+  console.log("Sayt ishladi: http://localhost:" + PORT);
+  bot.botniUla();
+});

@@ -11,6 +11,8 @@ Ochish: `index.html` ustiga ikki marta bosing. Hech narsa o‘rnatish kerak emas
 | `js/2-animatsiyalar.js` | 6 ta ochilish effekti |
 | `js/3-zarralar.js` | Oltin chang va uchqunlar |
 | `js/4-katalog.js` | Bosh sahifa va kartochkalar |
+| `bot.js` | Telegram bot (kiyimlarni `1-mahsulotlar.js` dan o‘zi oladi) |
+| `js/7-telegram.js` | Sayt bot ichida ochilgandagi sozlamalar |
 | `js/6-kirish.js` | Kirishdagi oltin eshik, sichqoncha izi, kartochka pardalari |
 | `js/5-oyna.js` | Mahsulot ochilishi (tezliklar: `VAQT`) |
 | `css/1-asosiy.css` | Ranglar (`:root`), bosh sahifa |
