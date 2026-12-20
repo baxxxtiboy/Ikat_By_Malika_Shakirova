@@ -216,14 +216,14 @@ const KOSTYUM_YANGI = {
 const MAHSULOTLAR = [
   /* ---------- GULZOR ---------- */
   { id: "yashil-bahor",  toplam: "gulzor", rang: "zumrad",  rasm: "rasmlar/gulzor-yashil.jpg",    narx: 7500000, olchamlar: [], animatsiya: "iplar" },
-  { id: "moviy-bog",     toplam: "gulzor", rang: "sapfir",  rasm: "rasmlar/gulzor-kok.jpg",       narx: 7500000, olchamlar: [], animatsiya: "gavhar" },
+  // YASHIRILGAN (yengi buzuq, yangi rasm kelganda boshidagi // ni oching): { id: "moviy-bog",     toplam: "gulzor", rang: "sapfir",  rasm: "rasmlar/gulzor-kok.jpg",       narx: 7500000, olchamlar: [], animatsiya: "gavhar" },
   { id: "oltin-kuz",     toplam: "gulzor", rang: "grafit",  rasm: "rasmlar/gulzor-jigarrang.jpg", narx: 7500000, olchamlar: [], animatsiya: "parda" },
   { id: "pushti-pion",   toplam: "gulzor", rang: "pushti",  rasm: "rasmlar/gulzor-pushti.jpg",    narx: 7500000, olchamlar: [], animatsiya: "olmos" },
   { id: "binafsha-tun",  toplam: "gulzor", rang: "ametist", rasm: "rasmlar/gulzor-binafsha.jpg",  narx: 7500000, olchamlar: [], animatsiya: "yulduz" },
 
   /* ---------- SHOHONA ---------- */
   { id: "shohona-yashil",    toplam: "shohona", rang: "zumrad",  rasm: "rasmlar/shohona-yashil.jpg",    narx: 7500000, olchamlar: [], animatsiya: "iplar" },
-  { id: "shohona-kok",       toplam: "shohona", rang: "sapfir",  rasm: "rasmlar/shohona-kok.jpg",       narx: 7500000, olchamlar: [], animatsiya: "gavhar" },
+  // YASHIRILGAN (yengi buzuq, yangi rasm kelganda boshidagi // ni oching): { id: "shohona-kok",       toplam: "shohona", rang: "sapfir",  rasm: "rasmlar/shohona-kok.jpg",       narx: 7500000, olchamlar: [], animatsiya: "gavhar" },
   { id: "shohona-jigarrang", toplam: "shohona", rang: "grafit",  rasm: "rasmlar/shohona-jigarrang.jpg", narx: 7500000, olchamlar: [], animatsiya: "parda" },
   { id: "shohona-pushti",    toplam: "shohona", rang: "pushti",  rasm: "rasmlar/shohona-pushti.jpg",    narx: 7500000, olchamlar: [], animatsiya: "olmos" },
   { id: "shohona-binafsha",  toplam: "shohona", rang: "ametist", rasm: "rasmlar/shohona-binafsha.jpg",  narx: 7500000, olchamlar: [], animatsiya: "yulduz" },
