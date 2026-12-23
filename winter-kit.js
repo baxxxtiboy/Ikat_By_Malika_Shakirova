@@ -72,8 +72,10 @@
     if (lang === 'uz' || !s) return s;
     var d = DICT[lang] || {}, t = s.trim();
     if (!t) return s;
-    var v = d[t];
+    var v = d[t.replace(/\s+/g, ' ')];
     if (v != null) return s.replace(t, v);
+    var r = d._r; // shablonlar: ["^(\\d+) kishiga kichik$", "мал для $1 чел."]
+    if (r) for (var i = 0; i < r.length; i++) { var re = r[i][2] || (r[i][2] = new RegExp(r[i][0])); if (re.test(t)) return s.replace(t, t.replace(re, r[i][1])); }
     var w = d._w; // matn ichidagi so'zlar: "420 000 so'm" -> "420 000 сум"
     if (w) for (var k in w) if (s.indexOf(k) > -1) s = s.split(k).join(w[k]);
     return s;
