@@ -49,7 +49,7 @@ const server = http.createServer((sorov, javob) => {
   const fayl = path.join(__dirname, manzil === "/" ? "index.html" : manzil);
   const nisbiy = path.relative(__dirname, fayl);
   const tur = TURLAR[path.extname(fayl).toLowerCase()];
-  const ILDIZ = ["index.html", "robots.txt", "sitemap.xml", "winter-kit.js", "wk-i18n.js"];   // Google uchun fayllar
+  const ILDIZ = ["index.html", "robots.txt", "sitemap.xml", "winter-kit.js"];   // Google uchun fayllar
   const mumkin = ILDIZ.includes(nisbiy) || RUXSAT.includes(nisbiy.split(path.sep)[0]);
   if (!mumkin || !tur) return xato(404, "Topilmadi");
 
