@@ -117,13 +117,13 @@
   function start() {
     nativeDark = bgDark();
     var bar = document.createElement('div'); bar.className = 'wk-bar'; bar.setAttribute('role', 'toolbar');
-    var flip = get('flip', '0') === '1'; applyTheme(flip);
+    var flip = !nativeDark && get('flip', '0') === '1'; applyTheme(flip); // o'zi qorong'i saytga tugma kerak emas
     var tb = btn('', 'Dark mode', function () { flip = !flip; set('flip', flip ? '1' : '0'); applyTheme(flip); paint(); if (cv && raf) snow(true); });
     var sOn = get('snow', reduce ? '0' : '1') === '1';
     var sb = btn('❄', 'Qor', function () { sOn = !sOn; set('snow', sOn ? '1' : '0'); sb.setAttribute('aria-pressed', sOn); snow(sOn); });
     sb.setAttribute('aria-pressed', sOn);
     function paint() { tb.textContent = (nativeDark !== flip) ? '☀' : '🌙'; }
-    paint(); bar.appendChild(sb); bar.appendChild(tb);
+    paint(); bar.appendChild(sb); if (!nativeDark) bar.appendChild(tb);
     if (opt.lang !== 'off' && (DICT.ru || DICT.en)) {
       var lb = btn('', 'Til / Язык / Language', function () { setLang(LANGS[(LANGS.indexOf(lang) + 1) % 3]); lb.textContent = lang.toUpperCase(); });
       bar.appendChild(lb);
